@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ยอดขายรายเดือน Sweet Scoop</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #fff1f5;
+    padding: 25px;
+    color: #333;
+}
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #ddd;
+}
+h1 {
+    text-align: center;
+    color: #e75480;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+th {
+    background: #ffb6c1;
+}
+input {
+    width: 120px;
+    padding: 7px;
+    text-align: right;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.total {
+    margin-top: 20px;
+    padding: 18px;
+    background: #ffe4ec;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #e75480;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🍦 Sweet Scoop</h1>
+<h2 style="text-align:center">รายงานยอดขายประจำปี</h2>
+
+<table>
+<tr>
+    <th>เดือน</th>
+    <th>ยอดขาย (บาท)</th>
+</tr>
+
+<tbody id="salesTable"></tbody>
+</table>
+
+<div class="total">
+ยอดขายรวมทั้งปี: <span id="total">0</span> บาท
+</div>
+
+<center>
+<button onclick="calculateTotal()">คำนวณยอดขายรวม</button>
+</center>
+</div>
+
+<script>
+const months = [
+    "มกราคม", "กุมภาพันธ์", "มีนาคม",
+    "เมษายน", "พฤษภาคม", "มิถุนายน",
+    "กรกฎาคม", "สิงหาคม", "กันยายน",
+    "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+];
+
+// ใส่ยอดขายแต่ละเดือนตรงตัวเลขด้านล่าง
+const monthlySales = [
+    15000,
+    18000,
+    20000,
+    17500,
+    22000,
+    25000,
+    21000,
+    23000,
+    19000,
+    26000,
+    28000,
+    30000
+];
+
+const table = document.getElementById("salesTable");
+
+months.forEach((month, index) => {
+    table.innerHTML += `
+        <tr>
+            <td>${month}</td>
+            <td>
+                <input type="number" min="0"
+                id="month${index}"
+                value="${monthlySales[index]}"
+                onchange="calculateTotal()">
+            </td>
+        </tr>
+    `;
+});
+
+function calculateTotal() {
+    let sum = 0;
+
+    months.forEach((month, index) => {
+        let value = Number(
+            document.getElementById("month" + index).value
+        );
+        sum += value;
+    });
+
+    document.getElementById("total").innerText =
+        sum.toLocaleString("th-TH");
+}
+
+calculateTotal();
+</script>
+
+</body>
+</html>
